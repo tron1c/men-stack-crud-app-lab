@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <h2>Add New Medication</h2>
+    
+    <% if (typeof error !== 'undefined') { %>
+        <div class="error-message">
+            <p><%= error %></p>
+        </div>
+    <% } %>
+    
+    <form action="/medications" method="POST" class="medication-form">
+        <div class="form-group">
+            <label for="name">Medication Name *</label>
+            <input type="text" id="name" name="name" value="<%= typeof medication !== 'undefined' ? (medication.name || '') : '' %>" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="dosage">Dosage *</label>
+            <input type="text" id="dosage" name="dosage" value="<%= typeof medication !== 'undefined' ? (medication.dosage || '') : '' %>" placeholder="e.g., 10mg, 1 tablet" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="frequency">Frequency *</label>
+            <select id="frequency" name="frequency" required>
+                <option value="">Select frequency</option>
+                <option value="Once daily" <%= typeof medication !== 'undefined' && medication.frequency === 'Once daily' ? 'selected' : '' %>>Once daily</option>
+                <option value="Twice daily" <%= typeof medication !== 'undefined' && medication.frequency === 'Twice daily' ? 'selected' : '' %>>Twice daily</option>
+                <option value="Three times daily" <%= typeof medication !== 'undefined' && medication.frequency === 'Three times daily' ? 'selected' : '' %>>Three times daily</option>
+                <option value="Four times daily" <%= typeof medication !== 'undefined' && medication.frequency === 'Four times daily' ? 'selected' : '' %>>Four times daily</option>
+                <option value="As needed" <%= typeof medication !== 'undefined' && medication.frequency === 'As needed' ? 'selected' : '' %>>As needed</option>
+                <option value="Other" <%= typeof medication !== 'undefined' && medication.frequency === 'Other' ? 'selected' : '' %>>Other</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="prescribedBy">Prescribed By *</label>
+            <input type="text" id="prescribedBy" name="prescribedBy" value="<%= typeof medication !== 'undefined' ? (medication.prescribedBy || '') : '' %>" placeholder="Doctor's name" required>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="startDate">Start Date *</label>
+                <input type="date" id="startDate" name="startDate" value="<%= typeof medication !== 'undefined' && medication.startDate ? new Date(medication.startDate).toISOString().split('T')[0] : '' %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate" name="endDate" value="<%= typeof medication !== 'undefined' && medication.endDate ? new Date(medication.endDate).toISOString().split('T')[0] : '' %>">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Additional information, side effects, etc."><%= typeof medication !== 'undefined' ? (medication.notes || '') : '' %></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="isActive">Status</label>
+            <select id="isActive" name="isActive">
+                <option value="true" <%= typeof medication !== 'undefined' ? (medication.isActive !== false ? 'selected' : '') : 'selected' %>>Active</option>
+                <option value="false" <%= typeof medication !== 'undefined' && medication.isActive === false ? 'selected' : '' %>>Inactive</option>
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <a href="/medications" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Add Medication</button>
+        </div>
+    </form>
+</div>
+
+<%- include('partials/footer') %>
+

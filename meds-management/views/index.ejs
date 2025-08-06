@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <h2>Medication List</h2>
+    
+    <% if (medications.length === 0) { %>
+        <div class="empty-state">
+            <p>No medications in your list yet.</p>
+            <a href="/medications/new" class="btn btn-primary">Add Your First Medication</a>
+        </div>
+    <% } else { %>
+        <div class="medications-grid">
+            <% medications.forEach(medication => { %>
+                <div class="medication-card">
+                    <h3><%= medication.name %></h3>
+                    <p class="dosage"><strong>Dosage:</strong> <%= medication.dosage %></p>
+                    <p class="frequency"><strong>Frequency:</strong> <%= medication.frequency %></p>
+                    <p class="prescribed-by"><strong>Prescribed by:</strong> <%= medication.prescribedBy %></p>
+                    <p class="status">
+                        <strong>Status:</strong>
+                        <span class="status-badge <%= medication.isActive ? 'active' : 'inactive' %>">
+                            <%= medication.isActive ? 'Active' : 'Inactive' %>
+                        </span>
+                    </p>
+                    <div class="card-actions">
+                        <a href="/medications/<%= medication._id %>" class="btn btn-secondary">View Details</a>
+                        <a href="/medications/<%= medication._id %>/edit" class="btn btn-edit">Edit</a>
+                        <form action="/medications/<%= medication._id %>?_method=DELETE" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this medication?')">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
